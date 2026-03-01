@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🛵 eSakay Fare Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color: #fff0f5;
+            width: 320px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h2 { color: #ff4da6; }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #ff1a75;
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #ff99cc;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #ff4da6;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        button:hover { background-color: #ff1a75; }
+
+        #result { margin-top: 20px; font-size: 18px; font-weight: bold; color: #d9006c; }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #ff1a75;
+            font-weight: bold;
+        }
+
+        .miffy {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 100px;
+            height: 100px;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/55/Miffy.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="miffy"></div>
+    <h2>🛵 eSakay Fare Guide</h2>
+
+    <label>Distance (KM):</label>
+    <input type="number" id="distance" placeholder="Enter distance">
+
+    <label>Booking Fee:</label>
+    <select id="booking">
+        <option value="0">None</option>
+        <option value="20">Standard (₱20)</option>
+    </select>
+
+    <label>Discount:</label>
+    <select id="discount">
+        <option value="0">None</option>
+        <option value="0.20">Student (20%)</option>
+        <option value="0.15">PWD (15%)</option>
+    </select>
+
+    <button onclick="computeFare()">Compute Fare</button>
+
+    <h3 id="result"></h3>
+
+    <a href="page2.html">Proceed to Registration</a>
+</div>
+
+<script>
+function computeFare() {
+    let basefare = 50;
+    let baseKM = 2;
+    let perKMrate = 10;
+
+    let distance = parseFloat(document.getElementById("distance").value);
+    let booking = parseFloat(document.getElementById("booking").value);
+    let discount = parseFloat(document.getElementById("discount").value);
+
+    let fare = basefare;
+    if(distance > baseKM){ fare += (distance - baseKM) * perKMrate; }
+    fare += booking;
+    fare -= fare * discount;
+
+    document.getElementById("result").innerHTML = "Total Fare: ₱" + fare.toFixed(2);
+}
+</script>
+
+</body>
+</html>
